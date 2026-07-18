@@ -1,21 +1,341 @@
-MIT License
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ravi Web</title>
 
-Copyright (c) 2026 ravi55402
+<style>
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #050505, #151515);
+        color: white;
+        min-height: 100vh;
+    }
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 30px;
+        border-bottom: 1px solid #333;
+    }
+
+    header h2 {
+        color: #4f8cff;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+    }
+
+    .inicio {
+        text-align: center;
+        padding: 100px 20px;
+    }
+
+    .inicio h1 {
+        font-size: 50px;
+        margin-bottom: 20px;
+    }
+
+    .inicio h1 span {
+        color: #4f8cff;
+    }
+
+    .inicio p {
+        color: #aaa;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .botao {
+        display: inline-block;
+        background: #4f8cff;
+        color: white;
+        padding: 15px 30px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .botao:hover {
+        background: #2868d8;
+        transform: scale(1.05);
+    }
+
+    #projetos {
+        display: none;
+        min-height: 100vh;
+        text-align: center;
+        padding: 80px 20px;
+        background: #0d0d0d;
+        animation: surpresa 1.2s ease;
+    }
+
+    #projetos h1 {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+
+    #projetos > p {
+        color: #aaa;
+        font-size: 20px;
+        margin-bottom: 45px;
+    }
+
+    .servicos {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+    }
+
+    .card {
+        width: 280px;
+        padding: 30px 20px;
+        background: #181818;
+        border: 1px solid #333;
+        border-radius: 18px;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        border-color: #4f8cff;
+        box-shadow: 0 0 25px #4f8cff55;
+    }
+
+    .card h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        color: #aaa;
+        line-height: 1.5;
+    }
+
+    /* ÁREA DO INSTAGRAM */
+
+    .instagram-area {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .seta {
+        font-size: 55px;
+        margin-bottom: 8px;
+        animation: apontar 1.2s infinite ease-in-out;
+        transform: rotate(90deg);
+    }
+
+    .texto-instagram {
+        color: #aaa;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .instagram {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(45deg, #feda75, #d62976, #4f5bd5);
+        color: white;
+        padding: 16px 28px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-size: 21px;
+        font-weight: bold;
+        box-shadow: 0 0 25px #d6297666;
+        transition: 0.3s;
+    }
+
+    .instagram:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 40px #d62976aa;
+    }
+
+    .instagram img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .voltar {
+        display: block;
+        margin-top: 45px;
+        color: #aaa;
+        text-decoration: none;
+    }
+
+    .voltar:hover {
+        color: white;
+    }
+
+    @keyframes apontar {
+
+        0%, 100% {
+            transform: rotate(90deg) translateX(0);
+        }
+
+        50% {
+            transform: rotate(90deg) translateX(10px);
+        }
+
+    }
+
+    @keyframes surpresa {
+
+        0% {
+            opacity: 0;
+            transform: scale(0.5) rotate(-10deg);
+        }
+
+        60% {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+    }
+
+</style>
+
+</head><body><header>
+
+    <h2>Ravi Web</h2>
+
+    <nav>
+        <a href="#" onclick="voltarInicio()">Início</a>
+        <a href="#" onclick="abrirProjeto()">Projetos</a>
+    </nav>
+
+</header>
+
+
+<section class="inicio" id="inicio">
+
+    <h1>
+        Olá, eu sou o <span>Ravi</span> 👋
+    </h1>
+
+    <p>
+        Estou aprendendo a criar sites e este é meu primeiro projeto.
+    </p>
+
+    <a href="#" class="botao" onclick="abrirProjeto()">
+        Conheça meu projeto
+    </a>
+
+</section>
+
+
+<section id="projetos">
+
+    <h1>✨ Meus serviços</h1>
+
+    <p>
+        Confira o que eu posso criar:
+    </p>
+
+
+    <div class="servicos">
+
+        <div class="card">
+
+            <h3>🎨 Design gráfico</h3>
+
+            <p>
+                Criação de artes, logos, posts e designs criativos.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🎬 Edição de vídeos e fotos</h3>
+
+            <p>
+                Edição de vídeos e imagens para deixar seus projetos ainda melhores.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="instagram-area">
+
+        <div class="seta">
+            ➜
+        </div>
+
+        <div class="texto-instagram">
+            Quer ver mais do meu trabalho?
+        </div>
+
+        <a 
+            href="https://www.instagram.com/r.lemos07"
+            target="_blank"
+            class="instagram"
+        >
+
+            <img 
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                alt="Logo do Instagram"
+            >
+
+            @r.lemos07
+
+        </a>
+
+    </div>
+
+
+    <a href="#" class="voltar" onclick="voltarInicio()">
+        ← Voltar para o início
+    </a>
+
+</section>
+
+
+<script>
+
+    function abrirProjeto() {
+
+        document.getElementById("inicio").style.display = "none";
+
+        document.getElementById("projetos").style.display = "block";
+
+        window.scrollTo(0, 0);
+
+    }
+
+
+    function voltarInicio() {
+
+        document.getElementById("projetos").style.display = "none";
+
+        document.getElementById("inicio").style.display = "block";
+
+        window.scrollTo(0, 0);
+
+    }
+
+</script>
+
+</body></html>
